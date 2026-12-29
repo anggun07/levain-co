@@ -1,0 +1,8 @@
+<?php
+namespace Database\Seeders;
+use App\Models\User;
+use App\Models\Category;
+use App\Models\Product;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
+class LevainSeeder extends Seeder { public function run(): void { User::updateOrCreate(['email' => 'admin@levain.co'], ['name' => 'Levain Admin', 'password' => Hash::make('admin123'), 'role' => 'admin', 'email_verified_at' => now()]); User::updateOrCreate(['email' => 'kasir@levain.co'], ['name' => 'Levain Cashier', 'password' => Hash::make('kasir123'), 'role' => 'cashier', 'email_verified_at' => now()]); $categories = []; foreach (['Salted Bread', 'Signature', 'Savory', 'Cookies', 'Pastry'] as $name) $categories[$name] = Category::firstOrCreate(['name' => $name]); $products = [['Salted Bread Sosis','Salted Bread','/assets/products/salted-bread-sosis.png'],['Salted Bread OG','Salted Bread','/assets/products/salted-bread-og.png'],['Baguette Kunafa Pistachio','Signature','/assets/products/baguette-kunafa-pistachio.png'],['Salted Bread Garlic','Salted Bread','/assets/products/salted-bread-garlic.png'],['Pretzel Parmesan','Savory','/assets/products/pretzel-parmesan.png'],['Margarita Beeg Bolognaes','Savory','/assets/products/margarita-beeg-bolognaes.png'],['Brownies Cookies','Cookies','/assets/products/brownies-cookies.png'],['Canele Original','Pastry','/assets/products/canele-original.png'],['Canele Sea Salt','Pastry','/assets/products/canele-sea-salt.png']]; foreach ($products as [$name, $category, $image]) Product::updateOrCreate(['name' => $name], ['category_id' => $categories[$category]->id, 'description' => 'Freshly baked Levain & Co.', 'price' => 28000, 'image' => $image, 'is_available' => true]); } }

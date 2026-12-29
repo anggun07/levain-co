@@ -1,0 +1,118 @@
+.dashboard-metric-tabs {
+  display: flex !important;
+  gap: 4px;
+  padding: 4px;
+}
+
+.dashboard-metric-tab {
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  padding: 6px 9px;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dashboard-metric-tab.active,
+.dashboard-metric-tab:hover {
+  background: white;
+  box-shadow: 0 1px 4px rgb(23 33 43 / 12%);
+}
+
+.dashboard-status-tooltip {
+  position: absolute;
+  z-index: 20;
+  left: 50%;
+  top: 100%;
+  display: grid;
+  min-width: 150px;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #17212b;
+  color: white;
+  font-size: 11px;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 8px);
+  transition: opacity .18s ease, transform .18s ease;
+  box-shadow: 0 8px 20px rgb(23 33 43 / 20%);
+}
+
+.dashboard-status-tooltip.visible {
+  opacity: 1;
+  transform: translate(-50%, 4px);
+}
+
+.dashboard-status-tooltip span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.dashboard-status-tooltip i {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+}
+
+.dashboard-chart-detail {
+  display: none;
+  margin-top: 14px;
+  padding: 12px 14px;
+  border: 1px solid rgb(23 33 43 / 10%);
+  border-radius: 12px;
+  background: #fafbfb;
+  color: #527585;
+  font-size: 11px;
+}
+
+.dashboard-chart-detail > b,
+.dashboard-chart-detail > span {
+  display: inline-block;
+  margin-right: 14px;
+}
+
+.dashboard-chart-detail > b { color: #17212b; }
+
+.dashboard-bar-detail {
+  position: absolute;
+  z-index: 30;
+  left: 50%;
+  bottom: calc(100% + 8px);
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  background: #17212b;
+  color: white;
+  font-size: 10px;
+  line-height: 1.35;
+  white-space: normal;
+  transform: translateX(-50%);
+  box-shadow: 0 8px 18px rgb(23 33 43 / 22%);
+  pointer-events: none;
+}
+
+.dashboard-chart-detail-list {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(42px, 1fr));
+  gap: 6px;
+  margin-top: 10px;
+  overflow-x: auto;
+}
+
+.dashboard-chart-detail-list span {
+  display: grid;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+.dashboard-chart-detail-list b { color: #17212b; }
+
+@media (max-width: 640px) {
+  .dashboard-chart-detail-list { grid-template-columns: repeat(6, minmax(58px, 1fr)); }
+}

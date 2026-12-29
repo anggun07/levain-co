@@ -1,0 +1,25 @@
+.order-page {
+  padding-bottom: 220px;
+}
+
+.order-page .bag {
+  cursor: pointer;
+  border: 0;
+  touch-action: manipulation;
+}
+
+.order-page .menu-image img {
+  object-fit: contain !important;
+  object-position: center;
+  transform: none !important;
+}
+
+.order-page .menu-image:hover img {
+  transform: none !important;
+}
+
+@media (max-width: 640px) {
+  .order-page {
+    padding-bottom: 190px;
+  }
+}
